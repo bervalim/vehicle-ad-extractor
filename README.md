@@ -32,6 +32,20 @@ curl http://localhost:3000/extract \
 
 Use `PORT=3001 npm run dev` to change the port, `npm run evaluate` to score the five cases, and `npm run typecheck` to check TypeScript types.
 
+## Response shape
+
+`POST /extract` returns `{ data, meta }`. `data` is the structured vehicle object with all 13 contract fields, and `meta` holds `latencyMs`, `inputTokens` and `outputTokens` for the model call. The complete field contract and a full response example are in [contract.md](contract.md).
+
+Error responses use these status codes:
+
+| Status | When |
+|---|---|
+| 400 | The body is not valid JSON, or `text` is missing or empty. |
+| 413 | The request body is larger than 64 KB. |
+| 422 | The extracted object fails the local validation checks. |
+| 502 | The model call failed or returned no vehicle object. |
+| 404 | The route does not exist. |
+
 ## Repository map
 
 ```
